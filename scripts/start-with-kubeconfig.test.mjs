@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
 import os from 'node:os';
-import {mkdtempSync,mkdirSync,writeFileSync,rmSync} from 'node:fs';
+import {mkdtempSync,mkdirSync,writeFileSync,rmSync,readFileSync} from 'node:fs';
 import {configPaths,explicitOverlay} from './start-with-kubeconfig.mjs';
 
 test('parses native path lists, including quoted Windows semicolons and duplicate entries',()=>{
@@ -21,4 +21,11 @@ test('preserves host order, reuses trusted mount, binds only exact external file
     assert.ok(app.volumes.every(v=>v.read_only && !v.bind.create_host_path));
     assert.throws(()=>explicitOverlay([files[2]],''),/No files/);
   }finally{rmSync(tmp,{recursive:true,force:true});}
+});
+
+test('standard compose startup mounts the default kubeconfig directory for context discovery',()=>{
+  const compose=readFileSync(new URL('../compose.yaml',import.meta.url),'utf8');
+  assert.match(compose,/target:\s*\/kube/);
+  assert.match(compose,/KUBECONFIG:\s*"\/kube\/\$\{ATLAS_KUBE_FILE:-config\}"/);
+  assert.match(compose,/ATLAS_KUBECONFIG_DIR:\s*\/kube/);
 });

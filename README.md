@@ -7,33 +7,25 @@ A local Kubernetes explorer, deployment UI and command console. One Docker conta
 ## Installation
 
 1. **Install Docker with Compose.** On Windows or macOS, install and start [Docker Desktop](https://docs.docker.com/desktop/). On Windows, use Linux containers. On Linux, use Docker Desktop or [Docker Engine](https://docs.docker.com/engine/install/) with the [Compose plugin](https://docs.docker.com/compose/install/linux/). Check both `docker version` (it should show a **Server** section) and `docker compose version`. The Docker installation of Atlas does not require Go, Node.js, host `kubectl`, or an AI key.
-2. **Get the source.** On the GitHub repository page, choose **Code → Download ZIP** and extract it, or copy its HTTPS clone URL and use Git. Replace `YOUR-ACCOUNT/YOUR-REPOSITORY` below with the actual owner and repository:
+2. **Get the source.** On the GitHub repository page, choose **Code → Download ZIP** and extract it, or clone the repository with Git:
 
    ```sh
-   git clone https://github.com/YOUR-ACCOUNT/YOUR-REPOSITORY.git cluster-atlas
+   git clone https://github.com/git-legion/cluster-atlas.git cluster-atlas
    cd cluster-atlas
    ```
 
-3. **Start in demo mode.** From the directory containing [compose.yaml](compose.yaml), run the following in PowerShell or a terminal. The first build needs internet access to download images and dependencies.
+3. **Start Atlas.** From the directory containing [compose.yaml](compose.yaml), run the following in PowerShell or a terminal. The first build needs internet access to download images and dependencies. Atlas mounts your default kubeconfig directory read-only when it exists, and still starts with the offline demo if no kubeconfig is available.
 
    ```sh
    docker compose up --build -d --wait atlas
    docker compose ps atlas
    ```
 
-4. **Open [Cluster Atlas](http://localhost:8080).** The container should show `healthy`, and [the health endpoint](http://localhost:8080/healthz) should return `ok`. On **Home**, the **Demo context** opens the simulated `storefront` namespace. Try **Resource map** or **Monitor** before connecting a cluster. Demo mode does not mount host credentials.
+4. **Open [Cluster Atlas](http://localhost:8080).** The container should show `healthy`, and [the health endpoint](http://localhost:8080/healthz) should return `ok`. On **Home**, the **Demo context** opens the simulated `storefront` namespace. If your kubeconfig was discovered, choose a live context from the top banner.
 
 ## Use your own cluster
 
-**Standard kubeconfig:** Atlas looks for `config` in `%USERPROFILE%\.kube` (Windows) or `~/.kube` (macOS/Linux). The host directory must already exist. If you have host `kubectl`, `kubectl config get-contexts` shows the names you should expect in Atlas; it does not change your current context.
-
-From the repository root, run:
-
-```sh
-docker compose -f compose.yaml -f compose.kube.yaml up --build -d --wait atlas
-```
-
-The [overlay](compose.kube.yaml) mounts the directory **read-only** at `/kube`. Open the **Kubernetes context** selector in the top banner, choose your context instead of **Demo context**, then choose a namespace on **Home**. Atlas uses the selected context’s existing Kubernetes permissions; it does not change `current-context`. For a restricted account, use **Enter a name** on Home if namespace listing is unavailable.
+**Standard kubeconfig:** Atlas looks for `config` in `%USERPROFILE%\.kube` (Windows) or `~/.kube` (macOS/Linux), and also discovers trusted kubeconfigs in that same directory. If you have host `kubectl`, `kubectl config get-contexts` shows the names you should expect in Atlas; it does not change your current context. Open the **Kubernetes context** selector in the top banner, choose your context instead of **Demo context**, then choose a namespace on **Home**. Atlas uses the selected context’s existing Kubernetes permissions; it does not change `current-context`. For a restricted account, use **Enter a name** on Home if namespace listing is unavailable.
 
 **Other kubeconfig locations:**
 - **One directory:** Set `ATLAS_KUBE_DIR` to the absolute host directory and `ATLAS_KUBE_FILE` to the primary filename in [Configuration](#configuration). Atlas also discovers trusted kubeconfigs such as `production.yaml` directly in that directory. The picker refreshes every 10 seconds while visible and on focus. On name collisions the primary file wins, then `config`, then other files in filename order. Malformed extras, symlinks, and non-kubeconfig YAML are skipped.
@@ -51,18 +43,18 @@ ATLAS_REFRESH_INTERVAL=15s
 
 - **Browser port:** `ATLAS_PORT` defaults to `8080`. The published address stays on `127.0.0.1`; Atlas is a local, single-user dashboard.
 - **Inventory refresh:** `ATLAS_REFRESH_INTERVAL` defaults to `30s` and accepts `5s` to `1h`. This is separate from the 5- or 10-second chart interval in Monitor.
-- **Kubeconfig mount:** With the overlay, for example, set `ATLAS_KUBE_DIR=C:/clusters` and `ATLAS_KUBE_FILE=dev.yaml` on Windows. On Linux/macOS, use an absolute host directory such as `/home/alex/clusters`. Keep kubeconfigs, private keys and machine-specific `.env` files out of your GitHub repository.
+- **Kubeconfig mount:** To use a non-default directory, set `ATLAS_KUBE_DIR=C:/clusters` and `ATLAS_KUBE_FILE=dev.yaml` on Windows. On Linux/macOS, use an absolute host directory such as `/home/alex/clusters`. Keep kubeconfigs, private keys and machine-specific `.env` files out of your GitHub repository.
 - **Optional AI:** Open **Operate → Cluster Copilot → Configuration**, choose a provider and model, check the destination, and enter its key there—not in `.env`. **Local Ollama** needs an installed model and no key. For self-hosted endpoints, `ATLAS_OLLAMA_LOCAL_BASE_URL` defaults to `http://host.docker.internal:11434/api` and `ATLAS_LITELLM_BASE_URL` to `http://host.docker.internal:4000/v1`. See [Cluster Copilot](#cluster-copilot) for all providers and model settings.
 
 **Apply changes:** Rerun the same `up` command (or kubeconfig launcher) you used to start Atlas. `docker compose restart` alone does not apply changed environment settings or mounts. To update after pulling new source, rerun with `--build` as shown above.
 
-**Stop or remove:** From the same repository directory, `docker compose stop atlas` stops the app. To remove the container and Compose network, use `docker compose down` for demo or `docker compose -f compose.yaml -f compose.kube.yaml down` for the standard cluster setup. Neither command deletes Kubernetes resources.
+**Stop or remove:** From the same repository directory, `docker compose stop atlas` stops the app. To remove the container and Compose network, use `docker compose down`. Neither command deletes Kubernetes resources.
 
 ## Troubleshooting
 
 - **The UI won’t open:** Check `docker compose ps atlas` and `docker compose logs --tail=80 atlas`. If the port is already in use, change `ATLAS_PORT`, rerun the startup command, and open the new port.
-- **Only Demo appears:** Confirm you started with the kubeconfig overlay or launcher, that the configured host directory exists, and that the container user can read the files. On Linux with owner-only permissions, run `ATLAS_UID=$(id -u) ATLAS_GID=$(id -g) docker compose -f compose.yaml -f compose.kube.yaml up -d --wait atlas` rather than making credentials world-readable.
-- **A context appears but cannot connect:** The Kubernetes API endpoint must be reachable **from the container**. For local API addresses such as `https://127.0.0.1:6443`, the overlay routes via `host.docker.internal` while preserving the original TLS name and CA. Set `ATLAS_HOST_LOOPBACK=0` to disable that mapping. For remote clusters, check VPN access and any required login helper. A `Forbidden` response instead means the API was reached; check permissions for that resource and namespace.
+- **Only Demo appears:** Confirm `%USERPROFILE%\.kube\config` or `~/.kube/config` exists on the system where Docker runs, or set `ATLAS_KUBE_DIR` / `ATLAS_KUBE_FILE` and rerun `docker compose up --build -d --wait atlas`. The context picker refreshes every 10 seconds and when focused. On Linux with owner-only permissions, run `ATLAS_UID=$(id -u) ATLAS_GID=$(id -g) docker compose -f compose.yaml -f compose.kube.yaml up -d --wait atlas` rather than making credentials world-readable.
+- **A context appears but cannot connect:** The Kubernetes API endpoint must be reachable **from the container**. For local API addresses such as `https://127.0.0.1:6443`, Atlas routes via `host.docker.internal` while preserving the original TLS name and CA. Set `ATLAS_HOST_LOOPBACK=0` to disable that mapping. For remote clusters, check VPN access and any required login helper. A `Forbidden` response instead means the API was reached; check permissions for that resource and namespace.
 - **Inventory works but CPU or memory is missing:** Check whether the cluster serves `metrics.k8s.io` and whether the selected identity may read Pod metrics. Missing readings are shown as gaps, not zeros. See [the workspace guide](#workspace-guide) for coverage and fallback details.
 
 ## Workspace guide

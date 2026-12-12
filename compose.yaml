@@ -15,8 +15,18 @@ services:
       ATLAS_OLLAMA_LOCAL_BASE_URL: "${ATLAS_OLLAMA_LOCAL_BASE_URL:-http://host.docker.internal:11434/api}"
       ATLAS_LITELLM_MODEL: "${ATLAS_LITELLM_MODEL:-}"
       ATLAS_LITELLM_BASE_URL: "${ATLAS_LITELLM_BASE_URL:-http://host.docker.internal:4000/v1}"
+      KUBECONFIG: "/kube/${ATLAS_KUBE_FILE:-config}"
+      ATLAS_KUBECONFIG_DIR: /kube
+      ATLAS_HOST_LOOPBACK: "${ATLAS_HOST_LOOPBACK:-1}"
     extra_hosts:
       - "host.docker.internal:host-gateway"
+    volumes:
+      - type: bind
+        source: "${ATLAS_KUBE_DIR:-${USERPROFILE:-${HOME}}/.kube}"
+        target: /kube
+        read_only: true
+        bind:
+          create_host_path: true
     read_only: true
     tmpfs:
       - /tmp:rw,noexec,nosuid,size=32m
