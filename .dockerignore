@@ -1,0 +1,17 @@
+# Whitelist build inputs; never send local kubeconfigs or environment files.
+**
+!Dockerfile
+!go.mod
+!go.sum
+!main.go
+!internal
+!internal/**
+!web
+!web/package*.json
+!web/tsconfig*.json
+!web/index.html
+!web/vite.config.*
+!web/src
+!web/src/**
+!web/public
+!web/public/**

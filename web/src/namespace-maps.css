@@ -1,0 +1,18 @@
+.ns-directory{background:var(--inset);padding:11px 14px;border-bottom:1px solid var(--line);font-size:12px}
+.ns-directory-head,.ns-directory-head>div,.ns-directory-head button,.ns-directory-nav{display:flex;align-items:center;gap:8px;min-width:0}
+.ns-directory-head{justify-content:space-between;flex-wrap:wrap}.ns-directory-head>div{flex-wrap:wrap}
+.ns-directory-head>div>svg,.ns-directory-head button{color:var(--accent)}
+.ns-directory-head code,.ns-directory-head small,.ns-directory-nav small{font:11px var(--mono);color:var(--muted);overflow-wrap:anywhere}
+.ns-directory-head button{font-size:11px;font-weight:600;padding:5px 6px}
+.ns-directory-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:7px}
+.ns-directory-grid:not(:empty){margin-top:9px}
+.ns-directory-grid button{display:grid;grid-template-columns:1fr auto;align-content:start;align-items:center;text-align:left;background:var(--panel);padding:8px 10px;border:1px solid var(--line);border-radius:6px;min-width:0}
+.ns-directory-grid button:is(:hover,[aria-pressed=true]){border-color:var(--accent-line);background:var(--accent-soft)}
+.ns-directory-grid strong{font:600 12px var(--mono);overflow-wrap:anywhere}
+.ns-directory-grid small{grid-column:1/-1;display:flex;align-items:center;gap:4px;color:var(--muted);font-size:10px;line-height:1.55}
+.ns-directory-grid button>svg{width:13px;color:var(--accent)}.ns-directory-grid small svg{width:11px;height:11px}.ns-directory-grid small svg:nth-child(2){margin-left:5px}
+.ns-directory-grid .ns-alert{color:var(--warn)}
+.ns-directory-nav{margin-top:8px}.ns-directory-nav input{border:1px solid var(--line);background:var(--panel);padding:4px 8px;min-width:0;max-width:70%;margin-right:auto}.ns-directory-nav button{padding:3px;display:grid;place-items:center}
+.ns-directory p{color:var(--dim);margin-top:6px}.map-page-controls{display:flex;gap:5px;align-items:center}.map-page-controls small{font:10px var(--mono);white-space:nowrap}
+@media(max-width:670px){.ns-directory{padding:9px}.ns-directory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ns-directory-grid button{padding:6px}.mast-inner nav{gap:3px}.mast-inner nav button{gap:4px;font-size:12px}.panel-bottom{flex-wrap:wrap}}
+@media(max-width:380px){.mast-inner nav button svg{width:13px}.mast-inner nav button{padding:0 6px}}

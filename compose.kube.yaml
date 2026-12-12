@@ -1,0 +1,15 @@
+# Optional overlay: only mount credentials when you want to inspect a real cluster.
+services:
+  atlas:
+    user: "${ATLAS_UID:-10001}:${ATLAS_GID:-10001}"
+    volumes:
+      - type: bind
+        source: "${ATLAS_KUBE_DIR:-${USERPROFILE:-${HOME}}/.kube}"
+        target: /kube
+        read_only: true
+        bind:
+          create_host_path: false
+    environment:
+      KUBECONFIG: "/kube/${ATLAS_KUBE_FILE:-config}"
+      ATLAS_KUBECONFIG_DIR: /kube
+      ATLAS_HOST_LOOPBACK: "${ATLAS_HOST_LOOPBACK:-1}"

@@ -1,0 +1,11 @@
+.env
+.env.local
+node_modules/
+dist/
+coverage/
+playwright-report/
+test-results/
+*.exe
+*.kubeconfig
+.kube/
+.DS_Store

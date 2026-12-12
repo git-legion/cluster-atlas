@@ -1,0 +1,72 @@
+.mon-root { min-width:0; color:var(--text); background:var(--panel); container-type:inline-size }
+.mon-tabs { display:flex; gap:4px; padding:7px 12px; border-bottom:1px solid var(--line); background:var(--inset) }
+.mon-tabs button { display:flex; align-items:center; justify-content:center; gap:7px; min-height:34px; padding:5px 12px; border:1px solid transparent; border-radius:6px; color:var(--muted); font-size:12px; font-weight:600 }
+.mon-tabs button:hover { color:var(--text); background:var(--panel) }
+.mon-tabs button[aria-selected=true] { border-color:var(--accent-line); color:var(--accent); background:var(--accent-soft) }
+.mon-tabs svg,.mon-button svg { width:14px; height:14px }
+.mon-tabs small,.mon-tag { font:10px/1.4 var(--mono); color:inherit; border:1px solid color-mix(in srgb,currentColor 22%,transparent); border-radius:4px; padding:0 4px }
+.mon-toolbar { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:9px 16px; padding:16px }
+.mon-toolbar h3 { font-size:16px; font-weight:630; letter-spacing:-.03em }
+.mon-toolbar p,.mon-reader>p { font-size:12px; color:var(--muted); line-height:1.55; margin:3px 0 0 }
+.mon-search { display:flex; align-items:center; gap:7px; min-height:34px; max-width:100%; padding:0 9px; border:1px solid var(--line-bold); border-radius:6px; background:var(--panel); color:var(--dim) }
+.mon-search svg { width:13px }
+.mon-search input { font:12px var(--sans); background:transparent; min-width:0; width:150px; height:30px; border:0 }
+.mon-search:focus-within { outline:2px solid var(--accent); outline-offset:1px }
+.mon-search input:focus-visible { outline:0 }
+.mon-limited { display:flex; gap:8px; align-items:center; margin:0 16px 10px; padding:8px 10px; color:var(--warn); background:var(--warn-bg); font-size:12px; border-radius:5px }
+.mon-list { list-style:none; margin:0; padding:0 16px 14px; display:grid; gap:8px }
+.mon-row { border:1px solid var(--line); border-radius:8px; min-width:0 }
+.mon-row[data-open] { border-color:var(--accent-line) }
+.mon-identity { display:flex; align-items:center; width:100%; padding:10px 12px 4px; gap:9px; text-align:left }
+.mon-identity:hover .mon-name strong { color:var(--accent); text-decoration:underline }
+.mon-name { flex:1; min-width:0; overflow-wrap:anywhere }
+.mon-name strong,.mon-name small { display:block }
+.mon-name strong { font-size:13px; font-weight:630 }
+.mon-name small,.mon-phase,.mon-detail dd,.mon-links code { font:11px/1.5 var(--mono); color:var(--muted); overflow-wrap:anywhere }
+.mon-name small span { color:var(--dim) }
+.mon-phase { background:var(--inset); border:1px solid var(--line); border-radius:4px; padding:1px 5px; max-width:34%; font-size:10px }
+.mon-chevron { color:var(--dim); width:15px }
+.mon-row[data-open] .mon-chevron { transform:rotate(180deg) }
+.mon-facts { margin:5px 12px 10px; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(126px,100%),1fr)); gap:6px 12px }
+.mon-facts dt,.mon-label { font:600 9px/1.6 var(--mono); color:var(--dim); text-transform:uppercase; letter-spacing:.075em }
+.mon-facts dd { font:12px/1.45 var(--sans); margin:0; overflow-wrap:anywhere; font-variant-numeric:tabular-nums }
+.mon-facts dd i { display:inline-block; width:6px; height:6px; border-radius:50%; vertical-align:middle; margin-right:5px; background:currentColor }
+.mon-facts dd[data-tone=good] { color:var(--accent) }
+.mon-facts dd[data-tone=warning] { color:var(--warn) }
+.mon-expanded { padding:12px; background:var(--inset); border-top:1px solid var(--line); border-radius:0 0 7px 7px }
+.mon-detail { display:grid; gap:6px; margin:0 0 11px }
+.mon-detail>div { display:grid; grid-template-columns:minmax(90px,22%) minmax(0,1fr); gap:8px }
+.mon-detail dt { font:600 11px/1.5 var(--sans); color:var(--muted) }
+.mon-detail dd { margin:0; color:var(--text) }
+.mon-detail dd span,.mon-detail dd small { display:block }
+.mon-links { display:grid; gap:3px; margin-bottom:12px }
+.mon-links a { width:fit-content; max-width:100%; color:var(--accent); overflow-wrap:anywhere; font:12px/1.5 var(--mono) }
+.mon-links svg { width:11px; height:11px; margin-left:4px }
+.mon-actions,.mon-output-tools,.mon-settings { display:flex; flex-wrap:wrap; gap:7px; align-items:center }
+.mon-button { display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:31px; border:1px solid var(--line-bold); border-radius:5px; padding:5px 9px; background:var(--panel); color:var(--muted); font-size:12px; font-weight:550 }
+.mon-button:not(:disabled):hover,.mon-button[aria-expanded=true],.mon-accent { border-color:var(--accent-line); color:var(--accent); background:var(--accent-soft) }
+.mon-readers { margin-top:7px }
+.mon-reader { margin-top:10px; padding:12px; border:1px solid var(--line-bold); border-radius:7px; background:var(--panel) }
+.mon-reader-title { display:flex; align-items:center; gap:7px; color:var(--text); font-size:13px }
+.mon-reader-title .icon-button { margin-left:auto; border:1px solid var(--line) }
+.mon-tag { color:var(--accent); border-color:var(--accent-line); background:var(--accent-soft) }
+.mon-settings { margin:10px 0; gap:8px 12px }
+.mon-settings label,.mon-check { display:inline-flex; gap:6px; align-items:center; color:var(--muted); font:12px var(--sans); max-width:100% }
+.mon-check { min-height:31px; cursor:pointer }
+.mon-check input { accent-color:var(--accent); margin:0 }
+.mon-settings select { min-width:0; max-width:100%; min-height:31px; padding:3px 5px; border:1px solid var(--line-bold); background:var(--panel); color:var(--text) }
+.mon-read-status { margin-top:9px; color:var(--dim); font:11px/1.5 var(--mono); overflow-wrap:anywhere }
+.mon-output { margin:6px 0 0; padding:10px; max-height:21rem; overflow:auto; background:var(--inset); border:1px solid var(--line); border-radius:5px; color:var(--text); font:12px/1.55 var(--mono); white-space:pre-wrap; overflow-wrap:anywhere; tab-size:4; unicode-bidi:plaintext }
+.mon-reader .mon-error { color:var(--bad); overflow-wrap:anywhere }
+@container (max-width:500px) {
+  .mon-toolbar { padding:12px; gap:8px }
+  .mon-list { padding:0 10px 10px }
+  .mon-search { flex:1 1 100% }
+  .mon-search input { width:100% }
+  .mon-tabs { padding:5px; gap:2px }
+  .mon-tabs button { flex:1; gap:4px; padding:5px 2px }
+  .mon-tabs svg { display:none }
+  .mon-detail>div { grid-template-columns:minmax(0,1fr); gap:1px }
+  .mon-facts { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .mon-button,.mon-bottom .pages button,.mon-reader-title .icon-button { min-height:36px }
+}

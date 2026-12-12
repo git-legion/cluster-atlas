@@ -1,0 +1,105 @@
+.atlas-skip{position:fixed;left:8px;top:-100px;z-index:20;color:var(--text);background:var(--panel);padding:10px 15px;border:2px solid var(--accent)}
+.atlas-skip:focus{top:8px}
+.mast-inner .atlas-nav{display:flex;align-items:stretch;gap:12px;min-width:0}
+.atlas-nav-group{display:flex;flex-direction:column;justify-content:center;min-width:0;padding:7px 0}
+.atlas-nav-group+ .atlas-nav-group{border-left:1px solid var(--mastline);padding-left:12px}
+.atlas-nav-group>span,.home-kicker{font:650 9px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.atlas-nav-group>span{padding-left:6px;color:var(--mastdim)}
+.atlas-nav-group>div{display:flex;align-items:stretch;gap:2px}
+.mast-inner .atlas-nav-group button{min-height:31px;padding:3px 6px;gap:5px;border-radius:4px}
+.atlas-nav-group button[aria-current=page]{background:var(--mastsel)}
+.mast-inner .atlas-nav-group button[aria-current=page]:after{left:6px;right:6px;bottom:0}
+.namespace-home{display:grid;min-width:0;gap:17px}
+.namespace-home>div[tabindex="-1"]{min-width:0;scroll-margin-top:12px}
+.home-scope,.home-picker,.home-live,.home-manual,.home-jumps,.home-action,.home-subtle,.atlas-categories header,.home-caption,.home-placeholder{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.home-scope{justify-content:space-between;border:1px solid var(--line-bold);border-radius:11px;background:var(--panel);padding:13px clamp(12px,2vw,24px)}
+.home-picker{min-width:0;flex:1}
+.home-picker label,.home-manual label{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px;font-weight:600}
+.home-picker label svg{color:var(--accent)}
+.home-picker select,.home-manual input{min-height:36px;border:1px solid var(--line-bold);background:var(--inset);padding:6px 9px;max-width:100%;min-width:0;border-radius:5px;font:550 13px var(--mono);color:var(--text)}
+.home-picker select{width:min(310px,100%)}
+.home-live .icon-button{border:1px solid var(--line);width:32px;height:32px}
+.home-sim{font:600 10px var(--mono);padding:4px 7px;border-radius:20px;background:var(--accent-soft);color:var(--accent)}
+.home-subtle,.home-action{min-height:34px;padding:4px 8px;font-size:12px;font-weight:650;color:var(--accent)}
+.home-subtle:hover{text-decoration:underline}
+.home-action{border:1px solid var(--accent-line);background:var(--accent-soft);border-radius:5px}
+.home-manual{width:100%;border-top:1px solid var(--line);padding-top:10px}
+.home-manual small,.home-caption,.home-placeholder{font-size:12px;color:var(--muted)}
+.home-manual p{width:100%;font-size:13px;color:var(--bad)}
+.home-welcome{border:1px dashed var(--accent-line);border-radius:11px;padding:clamp(20px,4vw,48px);background:var(--panel);text-align:center}
+.home-welcome>svg{width:30px;height:30px;color:var(--accent)}
+.home-welcome h2{margin:8px 0;font-size:20px;letter-spacing:-.03em}.home-welcome p{font-size:13px;color:var(--muted)}
+.home-jumps{gap:7px;margin:0 1px}
+.home-jumps>span{font:600 10px var(--mono);color:var(--dim);margin-right:5px;text-transform:uppercase;letter-spacing:.07em}
+.home-jumps a{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:20px;padding:6px 10px;font-size:12px;color:var(--text);background:var(--panel);text-decoration:none}
+.home-jumps a:hover{color:var(--accent);border-color:var(--accent-line)}.home-jumps svg{width:14px}
+.atlas-categories{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:18px}
+.atlas-categories header{justify-content:space-between;margin-bottom:12px}
+.atlas-categories h2{font-size:20px;letter-spacing:-.04em;margin:4px 0}
+.atlas-categories header p{font-size:13px;color:var(--muted)}
+.home-kicker{display:flex;align-items:center;gap:6px;color:var(--accent)}.home-kicker svg{width:13px}
+.category-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:7px}
+.category-grid button{display:flex;align-items:center;gap:9px;min-width:0;min-height:44px;background:var(--inset);border:1px solid var(--line);border-radius:6px;padding:9px;text-align:left;color:var(--text);font-size:12px;font-weight:600}
+.category-grid button:hover,.category-grid button[aria-pressed=true]{border-color:var(--accent-line);background:var(--accent-soft)}
+.category-grid button[aria-pressed=true]{box-shadow:inset 0 -2px 0 var(--accent)}
+.category-grid button svg{color:var(--family-light,var(--accent))}
+[data-theme=dark] .category-grid button svg{color:var(--family,var(--accent))}
+.category-grid button small{display:block;color:var(--muted);font-size:10px;font-weight:400;line-height:1.5}
+.category-grid button b{font:600 11px var(--mono);color:var(--muted);margin-left:auto}
+.atlas-categories.compact{border:0;border-bottom:1px solid var(--line);border-radius:0;padding:10px 12px}
+.compact .category-grid{display:flex;flex-wrap:wrap;gap:5px}
+.compact .category-grid button{min-height:30px;padding:4px 8px;gap:5px;font-size:11px}
+.compact .category-grid svg{width:13px}
+.home-caption,.home-placeholder{padding:9px}
+@media(max-width:1440px){
+  .mast-inner{flex-wrap:wrap;gap:0 12px;padding-top:8px}
+  .mast-inner .mast-rule{display:none}
+  .mast-inner .atlas-nav{order:3;flex:1 0 100%;height:auto;margin:2px 0 0;gap:18px;overflow:visible}
+  .mast-inner .mast-actions{order:2}
+  .atlas-nav-group{padding:4px 0}.atlas-nav-group+ .atlas-nav-group{padding-left:18px}
+}
+@media(max-width:860px){
+  .mast-inner .atlas-nav{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr);gap:4px;padding-block:4px}
+  .atlas-nav-group{justify-content:flex-start}.atlas-nav-group+ .atlas-nav-group{padding-left:6px}
+  .atlas-nav-group>div{flex-direction:column;align-items:stretch}
+  .mast-inner .atlas-nav-group button,.mast-inner .atlas-nav-group button:first-child{padding-left:6px;justify-content:flex-start;min-height:29px;font-size:12px;white-space:normal;text-align:left;overflow-wrap:anywhere}
+  .mast-inner .atlas-nav-group button svg{display:inline;width:12px}
+  .home-picker{flex:1 0 100%}
+  .home-manual label{display:grid}
+}
+
+/* The Copilot frame fills the space below the actual (possibly wrapped)
+   masthead. A minimum usable panel can still expand the page on short screens. */
+.app-shell[data-view=ai] > main {
+  display:flex;flex-direction:column;flex:none;
+  min-height:calc(100vh - var(--atlas-banner-height,66px));
+  min-height:calc(100dvh - var(--atlas-banner-height,66px));
+  padding-block:clamp(8px,1.6vh,18px);
+}
+.app-shell[data-view=ai] > footer{display:none}
+.copilot-toolbar{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  margin-bottom:clamp(8px,1.5vh,16px);
+}
+.copilot-toolbar h1{font-size:clamp(22px,2.4vw,36px);margin:4px 0 0}
+.copilot-toolbar .ns-field{max-width:48%}
+.app-shell[data-view=ai] .workspace-caption{margin-top:7px}
+@media(max-width:670px){
+  .mast-inner .mast-actions{flex:1 1 0;justify-content:flex-end}
+  .copilot-toolbar .ns-field{width:clamp(120px,40vw,260px)}
+  .copilot-toolbar{gap:6px}
+  .app-shell[data-view=ai] .workspace-caption{justify-content:flex-end}
+  .app-shell[data-view=ai] .workspace-caption>span:first-child{display:none} /* already in panel header */
+}
+@media(max-width:390px){
+  .mast-inner .atlas-nav{grid-template-columns:minmax(0,.85fr) minmax(0,1.08fr) minmax(0,1.07fr)}
+  .mast-inner .atlas-nav-group button svg{display:none}
+  .mast-inner .atlas-nav-group button,.mast-inner .atlas-nav-group button:first-child{padding-inline:3px}
+  .mast-inner .atlas-nav-group>span{padding-left:3px}
+}
+@media(max-width:860px) and (max-height:500px){
+  .mast-inner .atlas-nav{display:flex;justify-content:flex-start;overflow-x:auto;gap:10px;padding-block:0;scrollbar-width:thin}
+  .mast-inner .atlas-nav-group{flex:none;padding-block:2px}
+  .atlas-nav-group>div{flex-direction:row}
+  .mast-inner .atlas-nav-group button{white-space:nowrap}
+}

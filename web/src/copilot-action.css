@@ -1,0 +1,13 @@
+.copilot-action{display:grid;min-width:0;margin-top:1em;border:1px solid var(--copilot-edge);border-radius:8px;background:var(--panel);color:var(--text);font:14px/1.5 var(--sans)}
+.copilot-action>header,.copilot-action>div{min-width:0;padding:12px 14px}
+.copilot-action>header{background:var(--copilot-tint);border-radius:8px 8px 0 0}
+.copilot-action>div{border-top:1px solid var(--line);display:grid;justify-items:start;gap:7px}
+.copilot-action h4{font-size:17px}
+.copilot-action h5{display:flex;align-items:center;gap:7px;margin:0;font:650 14px var(--sans);color:var(--copilot-accent)}
+.copilot-action p,.copilot-action small{margin:0;color:var(--muted)}
+.copilot-action pre{box-sizing:border-box;width:100%;margin:0;max-height:13rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;padding:8px;background:var(--inset);color:var(--text);border:1px solid var(--line);border-radius:5px;font:12px/1.5 var(--mono)}
+.copilot-action .copilot-payload{white-space:pre}
+.copilot-action code{font-family:var(--mono)}
+.copilot-action .copilot-result{font-weight:600;color:var(--copilot-accent)}
+.copilot-action .copilot-result.error{color:var(--bad)}
+.copilot-action [role=status]:empty{display:none}

@@ -1,0 +1,36 @@
+.deploy-workspace{display:grid;gap:16px;min-width:0}
+.deploy-card{min-width:0;border:1px solid var(--line);border-radius:11px;background:var(--panel);padding:clamp(14px,2vw,25px)}
+.deploy-head,.deploy-scope,.deploy-examples,.deploy-submit,.deploy-btn,.deploy-preview li{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.deploy-head h2{margin:2px 0 0;font-size:21px;letter-spacing:-.04em}
+.deploy-mark{display:grid;place-items:center;width:39px;height:39px;border-radius:10px;background:var(--accent-soft);color:var(--accent)}
+.deploy-mark svg,.deploy-drop>svg{width:21px;height:21px}
+.deploy-kicker,.deploy-pill{font:650 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.deploy-pill{margin-left:auto;background:var(--accent-soft);border-radius:20px;padding:6px 10px}
+.deploy-scope{gap:15px;margin-top:16px;padding:11px 13px;border-left:3px solid var(--accent-line);background:var(--inset)}
+.deploy-scope>span,.deploy-scope label,.deploy-target,.deploy-editor,.deploy-examples label{font-size:12px;color:var(--muted);font-weight:600;min-width:0}
+.deploy-scope strong{color:var(--text);margin-left:4px;overflow-wrap:anywhere}
+.deploy-scope>small{flex-basis:100%}
+.deploy-scope label,.deploy-examples label{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.deploy-workspace :is(select,input:not([type=file]),textarea){background:var(--panel);border:1px solid var(--line-bold);color:var(--text);min-width:0;max-width:100%;padding:7px 9px;border-radius:5px}
+.deploy-compose{display:grid;grid-template-columns:minmax(210px,1fr) minmax(0,2fr);gap:16px;margin:17px 0}
+.deploy-inputs{display:grid;gap:12px;align-content:start}
+.deploy-drop{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:20px 10px;border:1px dashed var(--accent-line);border-radius:8px;color:var(--accent);background:var(--inset);font-size:14px}
+.deploy-drop[data-drag=true]{outline:2px solid var(--accent);background:var(--accent-soft)}
+.deploy-btn{font-size:12px;font-weight:650;justify-content:center;min-height:34px;padding:6px 12px;border:1px solid var(--line-bold);background:var(--panel);color:var(--text)}
+.deploy-btn:hover:not(:disabled){border-color:var(--accent-line);background:var(--accent-soft)}
+.deploy-btn.primary{background:var(--accent);color:var(--panel);border-color:var(--accent)}
+.deploy-btn.primary:hover:not(:disabled){background:var(--accent);filter:brightness(.93)}
+.deploy-workspace small,.deploy-empty{color:var(--muted);font-size:12px;line-height:1.55}
+.deploy-editor{display:flex;flex-direction:column;gap:4px}.deploy-editor>span{font:11px var(--mono);color:var(--dim);overflow-wrap:anywhere}
+.deploy-workspace .deploy-editor textarea{background:var(--canvas);font:12px/1.5 var(--mono);min-height:210px;width:100%;flex:1;resize:vertical;tab-size:2}
+.deploy-editor textarea:focus-visible{outline:2px solid var(--accent)}
+.deploy-preview{margin:0 0 12px;padding:0;list-style:none;border-top:1px solid var(--line)}
+.deploy-preview li{padding:7px 0;border-bottom:1px solid var(--line);font-size:12px}
+.deploy-preview b{color:var(--accent)}.deploy-preview code{overflow-wrap:anywhere}.deploy-preview span{color:var(--muted)}
+.deploy-namespace-source{font-size:11px;background:var(--inset);padding:2px 6px;border-radius:4px}.deploy-progress{margin-left:auto}
+.deploy-error{padding:8px 10px;margin:8px 0;border-left:3px solid var(--bad);color:var(--bad);background:var(--inset);font-size:13px;overflow-wrap:anywhere}
+.deploy-skip{display:flex;align-items:center;gap:8px;margin:8px 0 14px;font-size:12px;color:var(--muted)}
+.deploy-skip input{accent-color:var(--accent);flex:none}
+.deploy-target{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:15px 0}
+.deploy-target select{min-width:0}.deploy-empty{padding:12px;border:1px dashed var(--line);border-radius:6px}
+@media(max-width:680px){.deploy-compose{grid-template-columns:minmax(0,1fr)}.deploy-scope label,.deploy-target{display:grid;grid-template-columns:minmax(0,1fr);width:100%}.deploy-scope input,.deploy-target select{width:100%}}

@@ -1,0 +1,24 @@
+.topology-stage .cy-mount {
+  touch-action: none;
+}
+.topology-stage .cy-mount[aria-disabled="true"] {
+  pointer-events: none;
+  touch-action: auto;
+}
+.topology-stage .cy-mount:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -3px;
+}
+.map-tools select {
+  height: 28px;
+  width: 5.25rem;
+  padding-inline: 5px;
+  background-color: var(--inset);
+  border: 1px solid var(--line);
+  color: var(--text);
+  font: 600 12px var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+.map-tools select:disabled {
+  opacity: .5;
+}
